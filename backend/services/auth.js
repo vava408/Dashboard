@@ -32,6 +32,8 @@ async function login(username, password)
     const passwordMatches = await bcrypt.compare(password, user.password);
 	delete user.password;
 
+
+
     const token = jwt.sign(
         {
             userId: user.id,
@@ -48,7 +50,6 @@ async function login(username, password)
 
 
 	if (passwordMatches) {
-		// Supprimer le mot de passe avant de renvoyer l'utilisateur
 		return {user: user, token : token}; // Retourner l'utilisateur sans le mot de passe
 	}
     return false;
