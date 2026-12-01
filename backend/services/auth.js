@@ -25,13 +25,18 @@ async function login(username, password)
         return null;
     }
 
+	const [permission] = await pool.execute("SELECT code FROM user_permission NATURAL JOIN WHERE user_id = ? "
+		[user.id]
+	)
+
     const passwordMatches = await bcrypt.compare(password, user.password);
 	delete user.password;
 
     const token = jwt.sign(
         {
             userId: user.id,
-            username: user.username
+            username: user.username,
+			permission: permission
         },
         JWT_SECRET,
         {
