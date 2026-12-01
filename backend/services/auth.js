@@ -30,7 +30,7 @@ async function login(username, password)
 	delete user.password;
 
 
-	const [permission] = await pool.execute("SELECT DISTINCT code FROM user_permission NATURAL JOIN permission WHERE user_id = ? "
+	const [permission] = await pool.execute("SELECT DISTINCT code FROM user_permission NATURAL JOIN permission WHERE user_id = ? ",
 	[user.id]
 	)
 
